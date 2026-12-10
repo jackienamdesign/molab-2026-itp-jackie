@@ -199,3 +199,46 @@ Homework: a first draft of my final project proposal, and MoLobby with my own mu
     snapshot listener sends the live counts to every phone
   - **Needs** `GoogleService-Info.plist` from 98-MoGallery-Private, which isn't in this repo
 - [wiki-draft.md](Week09/wiki-draft.md) — draft of my wiki page, including the proposal
+
+## Week10
+
+Homework: final project proposal, [Between Visits](https://github.com/molab-itp/content-2026-itp/wiki/07‐Jackie#week-10--multi-user-experience-2).
+A voice notes app that collects the questions you think of between doctor visits. It started
+from the class sample `06-Voice-Recorder` in a private repo.
+
+## Final (Weeks 11 to 14)
+
+Final project: **KinScribe**, the phone app for my thesis. Between Visits grew into it. Instead of a
+separate app, it became the companion to the thesis device (the "pebble" you press and talk to).
+Built in SwiftUI from my own designs, with mock data only.
+
+<img src="Final/screens/home.png" width="240"> <img src="Final/screens/visit.png" width="240">
+
+<img src="Final/screens/notes.png" width="490">
+
+Mockups of Home, Visit and Notes (mock data). The SwiftUI screens follow them.
+
+- [KinScribe](https://github.com/jackienamdesign/kinscribe-thesis/tree/claude/project-thread-1pyryq/app/ios) (private thesis repo, the professor can ask me for access): an iOS 17
+  SwiftUI app. Open `KinScribe.xcodeproj` and press Run. Build steps and how to add an AI key are
+  in its README
+  - **Setup:** three steps. Text size, pair the pebble, then connect family by matching a
+    4-digit number the family member reads aloud
+  - **Home:** what the pebble heard today first, a phone check-in for when the pebble isn't
+    nearby, and the next visit
+  - **Check in:** "How are you doing today?", then up to three follow-ups picked from an approved
+    question bank (`Data/QuestionBank.swift`), so the AI can't invent questions or give advice.
+    Tap to start and stop each answer. You see and can edit every answer before saving
+  - **Notes:** a month calendar with a dot under each day that has notes. Tap a day to see them
+  - **Visit:** the summary laid out like the paper the doctor reads. Edit leaves lines out.
+    Show Dr. Lee opens big text with Save as PDF. Record (after asking the doctor) records the
+    visit and writes it down on the phone
+  - **Family / Settings:** two switches per person; health numbers are never shared with family
+  - `App/AppStore.swift`: one `@Observable` store. Setup, text size, saved notes and questions are
+    remembered with `UserDefaults`, and notes are `Codable` JSON like Week06
+  - `Services/Recorder.swift`: `AVAudioRecorder` like the `06-Voice-Recorder` sample, plus
+    metering for the glow and Apple's `Speech` framework to write answers down on the phone
+  - `Services/ClaudeClient.swift` / `GeminiClient.swift`: `URLSession` calls to an AI API.
+    Keys live in a gitignored plist on my phone only. Without a key it runs a mock check-in
+  - `Main/VisitView.swift`: `ImageRenderer` draws the summary into a PDF and `ShareLink` saves
+    or prints it
+  - **Device required** for recording and speech. Everything else runs in the simulator
