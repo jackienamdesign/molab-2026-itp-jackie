@@ -228,17 +228,20 @@ The SwiftUI app as it runs now (simulator, Dec 10):
   - **Setup:** three steps. Text size, pair the pebble, then connect family by matching a
     4-digit number the family member reads aloud
   - **Home:** a dark "Today" card with the latest thing the pebble heard, a phone check-in for
-    when the pebble isn't nearby, and the next visit
+    when the pebble isn't nearby, "Reminders today" (pills and a walk, tap to check off), and the
+    next visit
   - **Check in:** "How are you doing today?", then up to three follow-ups picked from an approved
     question bank (`Data/QuestionBank.swift`), so the AI can't invent questions or give advice.
     Tap to start and stop each answer. A light rises from the bottom while you speak, and a round
     dot matrix shows while it writes the note. You see and can edit every answer before saving
-  - **Notes:** a month calendar with a dot under each day that has notes, a "December at a glance"
-    card (notes, days with notes, what came up most), then the notes for the day you tap. "Read by
-    Mina" shows only inside a note
+  - **Notes:** a month calendar with a dot under each day that has notes, then the notes for the
+    day you tap. A day with no notes shows the month at a glance (notes, days with notes, what came
+    up most). "Read by Mina" shows only inside a note
   - **Visit:** the summary laid out like the paper the doctor reads. Edit leaves lines out.
     Show Dr. Lee opens big text with Save as PDF. Record (after asking the doctor) records the
-    visit and writes it down on the phone
+    visit and writes it down on the phone. While recording, your questions (tap to tick off), a box
+    for your own typed notes, and past visits stay on screen. Past visits are also listed under the
+    summary
   - **Family / Settings:** two switches per person; health numbers are never shared with family
   - `App/AppStore.swift`: one `@Observable` store. Setup, text size, saved notes and questions are
     remembered with `UserDefaults`, and notes are `Codable` JSON like Week06
