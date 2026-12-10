@@ -218,17 +218,24 @@ Built in SwiftUI from my own designs, with mock data only.
 
 Mockups of Home, Visit and Notes (mock data). The SwiftUI screens follow them.
 
+The SwiftUI app as it runs now (simulator, Dec 10):
+
+<img src="Final/screens/app-home.png" width="200"> <img src="Final/screens/app-notes.png" width="200"> <img src="Final/screens/app-visit.png" width="200">
+
 - [KinScribe](https://github.com/jackienamdesign/kinscribe-thesis/tree/claude/project-thread-1pyryq/app/ios) (private thesis repo, the professor can ask me for access): an iOS 17
   SwiftUI app. Open `KinScribe.xcodeproj` and press Run. Build steps and how to add an AI key are
   in its README
   - **Setup:** three steps. Text size, pair the pebble, then connect family by matching a
     4-digit number the family member reads aloud
-  - **Home:** what the pebble heard today first, a phone check-in for when the pebble isn't
-    nearby, and the next visit
+  - **Home:** a dark "Today" card with the latest thing the pebble heard, a phone check-in for
+    when the pebble isn't nearby, and the next visit
   - **Check in:** "How are you doing today?", then up to three follow-ups picked from an approved
     question bank (`Data/QuestionBank.swift`), so the AI can't invent questions or give advice.
-    Tap to start and stop each answer. You see and can edit every answer before saving
-  - **Notes:** a month calendar with a dot under each day that has notes. Tap a day to see them
+    Tap to start and stop each answer. A light rises from the bottom while you speak, and a round
+    dot matrix shows while it writes the note. You see and can edit every answer before saving
+  - **Notes:** a month calendar with a dot under each day that has notes, a "December at a glance"
+    card (notes, days with notes, what came up most), then the notes for the day you tap. "Read by
+    Mina" shows only inside a note
   - **Visit:** the summary laid out like the paper the doctor reads. Edit leaves lines out.
     Show Dr. Lee opens big text with Save as PDF. Record (after asking the doctor) records the
     visit and writes it down on the phone
@@ -236,7 +243,8 @@ Mockups of Home, Visit and Notes (mock data). The SwiftUI screens follow them.
   - `App/AppStore.swift`: one `@Observable` store. Setup, text size, saved notes and questions are
     remembered with `UserDefaults`, and notes are `Codable` JSON like Week06
   - `Services/Recorder.swift`: `AVAudioRecorder` like the `06-Voice-Recorder` sample, plus
-    metering for the glow and Apple's `Speech` framework to write answers down on the phone
+    metering for the glow and Apple's `Speech` framework to write answers down. It tries Apple's
+    on-device recognizer first, then Apple's server, then Gemini as a backup
   - `Services/ClaudeClient.swift` / `GeminiClient.swift`: `URLSession` calls to an AI API.
     Keys live in a gitignored plist on my phone only. Without a key it runs a mock check-in
   - `Main/VisitView.swift`: `ImageRenderer` draws the summary into a PDF and `ShareLink` saves
